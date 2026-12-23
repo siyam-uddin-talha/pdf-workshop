@@ -48,7 +48,7 @@ import { PageGrid } from '../components/page-grid';
 import { TweakControls } from '../components/tweak-controls';
 import { HistoryLog } from '../components/history-log';
 import { FullscreenViewer } from '../components/fullscreen-viewer';
-import { GoogleAd } from '../components/google-ad';
+import { AdBanner } from '../components/ad-banner';
 
 import { PRIMARY_TOOL_LINKS, TabType } from '@/lib/tool-pages';
 
@@ -972,15 +972,12 @@ export function WorkshopView({ initialTab = 'merge', pageTitle, pageDescription 
       {/* OUTER LAYOUT WRAPPER WITH LEFT & RIGHT SIDE AD GUTTERS */}
       <div className="flex-1 w-full max-w-[1720px] mx-auto flex items-start justify-center gap-4 px-2 sm:px-4">
         {/* LEFT SIDEBAR AD (DESKTOP) */}
-        <aside className="hidden xl:block w-[160px] shrink-0 sticky top-24 pt-8">
+        <aside className="hidden xl:block w-[178px] shrink-0 sticky top-24 pt-8">
           <div className="bg-white border border-[#d1ded7]/70 rounded-2xl p-2 shadow-[0_4px_24px_rgba(22,51,39,0.02)] text-center min-h-[600px] flex flex-col justify-start">
             <span className="text-[9px] font-mono text-[#4b6155]/60 uppercase tracking-widest block mb-2">
               Advertisement
             </span>
-            <GoogleAd
-              slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_LEFT || process.env.NEXT_PUBLIC_ADSENSE_SLOT_ID || '7154365588'}
-              style={{ display: 'block', width: '100%', minHeight: '600px' }}
-            />
+            <AdBanner placement="left" />
           </div>
         </aside>
 
@@ -1147,15 +1144,12 @@ export function WorkshopView({ initialTab = 'merge', pageTitle, pageDescription 
         </main>
 
         {/* RIGHT SIDEBAR AD (DESKTOP) */}
-        <aside className="hidden xl:block w-[160px] shrink-0 sticky top-24 pt-8">
+        <aside className="hidden xl:block w-[178px] shrink-0 sticky top-24 pt-8">
           <div className="bg-white border border-[#d1ded7]/70 rounded-2xl p-2 shadow-[0_4px_24px_rgba(22,51,39,0.02)] text-center min-h-[600px] flex flex-col justify-start">
             <span className="text-[9px] font-mono text-[#4b6155]/60 uppercase tracking-widest block mb-2">
               Advertisement
             </span>
-            <GoogleAd
-              slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_RIGHT || process.env.NEXT_PUBLIC_ADSENSE_SLOT_ID || '7154365588'}
-              style={{ display: 'block', width: '100%', minHeight: '600px' }}
-            />
+            <AdBanner placement="right" />
           </div>
         </aside>
       </div>
@@ -1171,17 +1165,12 @@ export function WorkshopView({ initialTab = 'merge', pageTitle, pageDescription 
       />
 
       {/* MOBILE BOTTOM AD BANNER (< xl screens) */}
-      <div className="block xl:hidden max-w-7xl w-full mx-auto px-4 pb-4 mt-6">
-        <div className="bg-white border border-[#d1ded7]/70 rounded-xl p-2 shadow-sm text-center">
+      <div className="hidden min-[320px]:block xl:hidden max-w-7xl w-full mx-auto min-[370px]:px-4 pb-4 mt-6">
+        <div className="bg-white border border-[#d1ded7]/70 rounded-xl max-[338px]:border-0 py-2 shadow-sm text-center">
           <span className="text-[9px] font-mono text-[#4b6155]/60 uppercase tracking-widest block mb-1">
             Advertisement
           </span>
-          <GoogleAd
-            slot={process.env.NEXT_PUBLIC_ADSENSE_SLOT_MOBILE || process.env.NEXT_PUBLIC_ADSENSE_SLOT_ID || '7154365588'}
-            format="auto"
-            responsive={true}
-            style={{ display: 'block', minHeight: '90px' }}
-          />
+          <AdBanner placement="mobile" />
         </div>
       </div>
 
