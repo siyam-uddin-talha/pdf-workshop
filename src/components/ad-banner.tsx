@@ -21,8 +21,8 @@ export function AdBanner({ placement }: { placement: 'left' | 'right' | 'mobile'
 
   if (!visible) return null;
 
-  // Each loader needs its own atOptions global and document.
-  const options = { ...unit, format: 'iframe', params: {} };
+  // Render into the sandbox directly. A second iframe stays blank here.
+  const options = { ...unit, format: 'js', async: true, params: {} };
   return (
     <iframe
       title={`Advertisement (${placement})`}
@@ -31,6 +31,7 @@ export function AdBanner({ placement }: { placement: 'left' | 'right' | 'mobile'
       height={unit.height}
       sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
       srcDoc={`<!doctype html><body style="margin:0;overflow:hidden">
+        <div id="atContainer-${unit.key}"></div>
         <script>window.atOptions = ${JSON.stringify(options)};</script>
         <script data-cfasync="false" src="https://bauval.org/22/${unit.key}"></script>
       </body>`}
