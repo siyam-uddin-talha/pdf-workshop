@@ -31,7 +31,7 @@ export function AdBanner({ placement }: { placement: 'left' | 'right' | 'mobile'
       height={unit.height}
       sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
       srcDoc={`<!doctype html><body style="margin:0;overflow:hidden">
-        <script>var atOptions = ${JSON.stringify(options)};</script>
+        <script>window.atOptions = ${JSON.stringify(options)};</script>
         <script data-cfasync="false" src="https://bauval.org/22/${unit.key}"></script>
       </body>`}
     />
